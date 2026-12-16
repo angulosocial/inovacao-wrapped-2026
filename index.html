@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Inovação Wrapped 2026</title>
+<meta name="claude:search" content="Retrospectiva da coordenação de inovação de uma consultoria socioambiental, de julho a dezembro de 2026, em stories coloridos que rodam como num celular, no estilo das retrospectivas de apps de música. Toque para avançar ou voltar; cada story traz um número do período: formulários no ar, registros de campo, fotos baixadas, PDFs gerados, projeto mais avançado, pedidos ao time e a coordenação que mais pediu. Cada story pode ser baixado como imagem e tem legenda pronta para copiar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#14171c;--ink:#eaeaed;--mut:#9598a1}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+button{font:700 14px Figtree,system-ui,sans-serif;border:0;cursor:pointer;border-radius:999px}
+button:focus-visible{outline:3px solid #f07e2d;outline-offset:3px}
+
+/* ---- tela ---- */
+.wrap{min-height:100svh;display:flex;align-items:center;justify-content:center;gap:56px;padding:28px max(4vw,16px)}
+.side{max-width:360px}
+.side h1{font-size:clamp(32px,4vw,48px);line-height:1.05;margin:0 0 12px;font-weight:900;letter-spacing:-.02em;color:#fff}
+.side p{margin:0 0 12px;color:var(--mut)}
+.side .per{display:inline-block;background:#a40135;color:#fff;font-weight:800;border-radius:999px;padding:6px 14px;margin-bottom:16px}
+.side ul{margin:0;padding-left:18px;color:var(--mut);font-size:15px}
+.phone{position:relative;flex:none;border-radius:54px;padding:12px;background:#08090b;box-shadow:0 0 0 2px #2c3037,0 0 0 9px #121418,0 30px 80px #000c}
+.phone::before{content:"";position:absolute;right:-11px;top:170px;width:4px;height:90px;border-radius:2px;background:#2c3037}
+.screen{position:relative;overflow:hidden;border-radius:42px;background:#000}
+.stage{position:absolute;left:0;top:0;width:360px;transform-origin:0 0}
+.sb{height:40px;display:flex;align-items:center;justify-content:space-between;padding:0 30px 0 34px;font:700 14px Figtree,system-ui;color:#fff;position:relative}
+.sb .isl{position:absolute;left:50%;top:9px;width:104px;height:28px;border-radius:20px;background:#000;transform:translateX(-50%);box-shadow:0 0 0 1px #111}
+.sb .ic{display:flex;gap:5px;align-items:center}
+.sb .ic i{display:block;background:#fff;border-radius:1px}
+.view{position:relative;width:360px;height:640px;border-radius:14px;overflow:hidden;touch-action:manipulation;user-select:none;-webkit-user-select:none;cursor:pointer}
+.view .card{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .25s}
+.view .card.on{opacity:1;visibility:visible}
+.view::before{content:"";position:absolute;left:0;right:0;top:0;height:96px;z-index:2;pointer-events:none;background:linear-gradient(rgba(0,0,0,.32),rgba(0,0,0,0))}
+.bars{position:absolute;left:10px;right:10px;top:9px;display:flex;gap:3px;z-index:3}
+.bars i{flex:1;height:3px;border-radius:2px;background:#ffffff59;overflow:hidden}
+.bars i b{display:block;height:100%;width:0;background:#fff}
+.bars i.done b{width:100%}
+.bars i.cur b{animation:fill var(--dur) linear forwards}
+.paused .bars i.cur b{animation-play-state:paused}
+@keyframes fill{to{width:100%}}
+.who{position:absolute;left:12px;right:12px;top:20px;display:flex;align-items:center;gap:8px;z-index:3;color:#fff;font-size:13.5px;font-weight:700;text-shadow:0 1px 3px #0006}
+.who img{width:28px;height:28px;border-radius:50%;background:#a40135;padding:5px;box-shadow:0 0 0 2px #fff}
+.who span{opacity:.8;font-weight:600}
+.who .x{margin-left:auto;display:flex;gap:6px}
+.who .x button{width:34px;height:34px;background:transparent;color:#fff;font-size:18px;line-height:1;padding:0;display:grid;place-items:center}
+.view .card .k{margin-top:40px}
+.act{height:66px;display:flex;align-items:center;gap:8px;padding:0 12px 4px}
+.act button{height:44px;padding:0 16px;background:#fff;color:#111}
+.act button.gh{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px #ffffff66}
+.act .sp{flex:1}
+.act .ct{color:#fff;font-weight:700;font-size:13px;opacity:.7}
+.hint{position:absolute;inset:0;z-index:4;display:none;align-items:center;justify-content:center;background:#000a;color:#fff;font-weight:800;font-size:18px;text-align:center;padding:30px}
+.hint.on{display:flex}
+
+/* ---- cartão: 360x640, exporta em 1080x1920 ---- */
+.card{position:relative;width:360px;height:640px;overflow:hidden;background:var(--c);color:var(--f);padding:30px 28px 26px;display:flex;flex-direction:column;font-family:Figtree,system-ui,sans-serif}
+.card .sh{position:absolute;border-radius:50%;pointer-events:none}
+.card .k{font-weight:700;font-size:15px;opacity:.85;position:relative}
+.card .n{font-weight:900;font-size:96px;line-height:.92;letter-spacing:-.04em;margin:auto 0 10px;position:relative}
+.card .n.sm{font-size:64px}
+.card h2{font-weight:800;font-size:27px;line-height:1.08;margin:0 0 12px;letter-spacing:-.01em;position:relative;color:inherit}
+.card p{margin:0;font-size:15px;line-height:1.4;position:relative;opacity:.92}
+.card .ft{display:flex;justify-content:space-between;align-items:center;margin-top:18px;font-size:13px;font-weight:700;opacity:.85;position:relative}
+.card .lg{height:22px;width:auto}.card .br{display:flex;align-items:center;gap:7px}
+.hb{display:grid;gap:7px;margin:12px 0 2px;position:relative}
+.hb div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;font-size:13.5px;font-weight:600}
+.hb s{height:9px;grid-column:1/-1;border-radius:5px;background:var(--t);text-decoration:none}
+.hb s i{display:block;height:100%;border-radius:5px;background:var(--a)}
+.rank{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:9px;position:relative}
+.rank li{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:center;font-weight:700;font-size:16px}
+.rank b{font-size:26px;font-weight:900;color:var(--a)}
+.rank span.v{font-weight:800;opacity:.85}
+.rank small{display:block;font-weight:500;font-size:13px;opacity:.75}
+.cols{display:flex;align-items:end;gap:8px;height:120px;margin:14px 0 6px;position:relative}
+.cols div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:end;gap:4px;font-size:13px;font-weight:700;height:100%}
+.cols i{display:block;width:100%;border-radius:6px 6px 2px 2px;background:var(--t2)}
+.cols .pk i{background:var(--a)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px;margin:auto 0 0;position:relative}
+.grid div b{display:block;font-size:32px;font-weight:900;line-height:1;letter-spacing:-.03em;color:var(--a)}
+.grid div span{font-size:13px;font-weight:600;line-height:1.25;display:block;margin-top:3px}
+.tag{display:inline-block;background:var(--a);color:var(--c);font-weight:800;font-size:13px;border-radius:999px;padding:4px 11px;margin:0 0 12px;position:relative;align-self:flex-start}
+.view .card.on .n{animation:up .5s ease-out both}
+@keyframes up{from{transform:translateY(18px);opacity:0}}
+
+.note{max-width:900px;margin:0 auto;padding:8px max(4vw,16px) 40px;color:var(--mut);font-size:14px}
+.note p{margin:0}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#fff;color:#14171c;font-weight:700;padding:10px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9;max-width:90vw;text-align:center}
+.toast.on{opacity:1}
+.off{position:fixed;left:-4000px;top:0}
+
+/* celular de verdade: a tela inteira vira o story */
+@media(max-width:700px){
+ .wrap{padding:0;display:block;min-height:0}
+ .side{display:none}
+ .phone{border-radius:0;padding:0;background:#000;box-shadow:none}
+ .phone::before{display:none}
+ .screen{border-radius:0}
+ .sb{display:none}
+}
+@media(prefers-reduced-motion:reduce){.view .card{transition:none}.view .card.on .n{animation:none}.toast{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="side">
+    <h1>Inovação Wrapped 2026</h1>
+    <span class="per">Monitoramento de julho a dezembro</span>
+    <p>O semestre da coordenação de inovação em onze stories, contados a partir de 1º de julho de 2026, quando o monitoramento começou.</p>
+    <ul>
+      <li>Toque na direita para avançar e na esquerda para voltar.</li>
+      <li>Segure para pausar. As setas do teclado também funcionam.</li>
+      <li>Em cada story: baixe a imagem ou copie a legenda.</li>
+    </ul>
+  </div>
+  <div class="phone" id="phone">
+    <div class="screen" id="screen">
+      <div class="stage" id="stage">
+        <div class="sb" aria-hidden="true"><span>9:41</span><span class="isl"></span><span class="ic"><i style="width:3px;height:5px"></i><i style="width:3px;height:7px"></i><i style="width:3px;height:9px"></i><i style="width:3px;height:11px"></i><i style="width:22px;height:11px;border-radius:3px;margin-left:4px"></i></span></div>
+        <div class="view" id="view" role="region" aria-roledescription="stories" aria-label="Stories da retrospectiva">
+          <div class="bars" id="bars" aria-hidden="true"></div>
+          <div class="who"><img id="av" alt=""><div>inovacao.angulo <span>· jul–dez 2026</span></div><div class="x"><button type="button" id="pp" aria-label="Pausar">❚❚</button></div></div>
+          <div id="cards"></div>
+          <div class="hint" id="hint">Pausado. Toque para continuar.</div>
+        </div>
+        <div class="act">
+          <button type="button" id="png">Baixar imagem</button>
+          <button type="button" class="gh" id="txt">Copiar legenda</button>
+          <span class="sp"></span><span class="ct" id="ct"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="note">
+  <p><b>De onde vêm os números.</b> O monitoramento começou em julho de 2026 e tudo aqui conta de 1º de julho a 16 de dezembro. Registros: ArcGIS Online da organização, contando só os criados desde 1º/07 e só o registro principal de cada formulário (sem membros de família e outras repetições), sem testes, treinamento e alertas. Fotos e PDFs: arquivos salvos desde 1º/07 nas pastas de anexos das automações no SharePoint, sem as pastas de removidos. Formulários no ar e clientes com automação 24 horas: situação em dezembro. Pedidos: Formulário de Cadastro de Demandas, aberto em 2/07, até 15/12, sem os 3 de teste; a coordenação foi agrupada pelo nome escrito no formulário, que tem mais de 40 grafias, e 9 pedidos marcados só como “Projetos Especiais” ficaram fora do ranking. Alertas resolvidos: página “Inovação: onde estamos”.</p>
+</div>
+<div class="off" id="off" aria-hidden="true"></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script>
+{
+const LOGO='data:image/png;base64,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';
+const D={reg:5630,img:42967,pdf:9042,
+ regTop:[['Trivia (Linha 13)',2008],['NOVA 364',662],['Ouvidoria · Plantão Social',588],['NOVA 381',586],['Ecovias Capixaba',575]],
+ imgTop:[['NOVA 364',12012],['Trivia (Linha 13)',10964],['Motiva Pantanal',6761],['NOVA 381',5588]]};
+const fmt=n=>n.toLocaleString('pt-BR');
+const hb=rows=>{const m=Math.max(...rows.map(r=>r[1]));return `<div class="hb">${rows.map(r=>`<div><span>${r[0]}</span><span>${fmt(r[1])}</span><s><i style="width:${r[1]/m*100}%"></i></s></div>`).join('')}</div>`};
+const rank=rows=>`<ol class="rank">${rows.map((r,i)=>`<li><b>${i+1}</b><span>${r[0]}${r[2]?`<small>${r[2]}</small>`:''}</span><span class="v">${r[1]}</span></li>`).join('')}</ol>`;
+const C=[
+ {id:'capa',c:'#a40135',f:'#fff',a:'#f07e2d',k:'Coordenação de Inovação · Ângulo Social',
+  body:`<span class="tag" style="color:#fff;margin-top:auto">Desde julho de 2026</span><div class="n" style="font-size:86px;margin-top:0">Seu<br>semestre<br>em dados</div><p>O monitoramento começou em julho. De lá pra cá: formulários, fotos, pedidos e quem mais chamou o time.</p>`,
+  sh:[[300,150,-90,'#f07e2d'],[180,-70,250,'#e8436b',1],[90,250,300,'#fff',1]],
+  txt:'Inovação Wrapped 2026: o semestre da coordenação de inovação da Ângulo Social em números, de julho a dezembro.'},
+ {id:'formularios',c:'#2b669a',f:'#fff',a:'#f07e2d',k:'Em campo, em dezembro',
+  body:`<div class="n">60</div><h2>formulários Survey123 no ar na organização</h2><p>E 13 clientes com automação rodando 24 horas, na máquina virtual, sem depender de notebook ligado.</p>`,
+  sh:[[260,170,-60,'#4f93d6'],[120,-40,420,'#f07e2d']],
+  txt:'60 formulários Survey123 no ar e 13 clientes com automação rodando 24 horas. #InovaçãoWrapped'},
+ {id:'registros',c:'#f07e2d',f:'#2a1408',a:'#a40135',k:'Dado coletado desde julho',
+  body:`<div class="n">${fmt(D.reg)}</div><h2>registros de campo chegaram nos formulários</h2><p>Cada um é uma família, uma ocupação, uma visita ou um atendimento.</p>`+hb(D.regTop),
+  sh:[[220,190,-80,'#ffb27a'],[70,250,120,'#a40135',1]],
+  txt:`${fmt(D.reg)} registros de campo de julho a dezembro. Quem mais coletou: Trivia (Linha 13), com 2.008. #InovaçãoWrapped`},
+ {id:'fotos',c:'#3b805a',f:'#fff',a:'#ffd2a8',k:'Fotos baixadas sozinhas desde julho',
+  body:`<div class="n" style="font-size:${D.img>99999?80:96}px">${fmt(D.img)}</div><h2>fotos foram parar na pasta certa, sem ninguém arrastar arquivo</h2><p>Lado a lado, em 10×15, dariam uns ${fmt(Math.round(D.img*.15/100)/10)} km de fotos.</p>`+hb(D.imgTop),
+  sh:[[240,-80,-60,'#4caf78'],[150,250,140,'#f07e2d',1]],
+  txt:`${fmt(D.img)} fotos baixadas e organizadas sozinhas pelas automações de julho a dezembro. Campeã: ${D.imgTop[0][0]}, com ${fmt(D.imgTop[0][1])}. #InovaçãoWrapped`},
+ {id:'pdfs',c:'#593930',f:'#fff',a:'#f07e2d',k:'Documento que saiu sozinho desde julho',
+  body:`<div class="n">${fmt(D.pdf)}</div><h2>PDFs gerados pela automação</h2><p>Pareceres PVS, fichas, notificações e vistorias, cada um na pasta da sua OC. Se cada um levasse 20 minutos à mão, seriam umas ${fmt(Math.round(D.pdf/3/100)*100)} horas.</p>`,
+  sh:[[280,140,-110,'#8a5e51'],[110,-30,300,'#f07e2d']],
+  txt:`${fmt(D.pdf)} PDFs gerados pela automação de julho a dezembro: pareceres, fichas, notificações e vistorias. #InovaçãoWrapped`},
+ {id:'top-projeto',c:'#434d57',f:'#fff',a:'#e8436b',k:'Seu projeto mais avançado',
+  body:`<span class="tag" style="margin-top:auto">Projeto do semestre</span><div class="n sm" style="margin-top:0">Trivia<br>Linha 13</div><p style="margin-bottom:14px">Oito formulários, 2.008 registros desde julho, painel próprio e pasta por etapa da família.</p>`+rank([['NOVA 381','','Formulário, vistoria, parecer e painel'],['Ecovias Capixaba','','Painel com aba de medição'],['Motiva Pantanal','','Notificação, acessos e QSS']]),
+  sh:[[260,170,-70,'#e8436b'],[160,-60,360,'#2b669a',1]],
+  txt:'Projeto mais avançado do semestre: Trivia (Linha 13). Logo atrás: NOVA 381, Ecovias Capixaba e Motiva Pantanal. #InovaçãoWrapped'},
+ {id:'pedidos',c:'#a40135',f:'#fff',a:'#f07e2d',k:'Pedidos ao time desde julho',
+  body:`<div class="n">195</div><h2>pedidos pelo formulário, de 36 pessoas e 15 clientes</h2><p>Oito por semana desde que o formulário abriu, em 2 de julho. Outubro e novembro empataram como os meses mais cheios.</p><div class="cols">${[['jul',26],['ago',36],['set',34],['out',43],['nov',43],['dez',13]].map(m=>`<div class="${m[1]==43?'pk':''}"><span>${m[1]}</span><i style="height:${m[1]/43*90}px"></i><span>${m[0]}</span></div>`).join('')}</div>`,
+  sh:[[200,200,-70,'#e8436b']],
+  txt:'195 pedidos ao time de inovação de julho a dezembro, 8 por semana. Outubro e novembro: 43 cada. #InovaçãoWrapped'},
+ {id:'coordenacao',c:'#f07e2d',f:'#2a1408',a:'#a40135',k:'A coordenação que mais chamou o time',
+  body:`<span class="tag" style="color:#fff;margin-top:auto">Top 1</span><div class="n sm" style="margin-top:0">Thaís<br>Amélia</div><p style="margin-bottom:12px">58 pedidos desde julho, quase todos da NOVA 364. Laís Godinho chegou a três pedidos de distância.</p>`+rank([['Thaís Amélia',58,'NOVA 364'],['Laís Godinho',55,'NOVA 381 e Motiva MG/SP'],['Isabela',32,'PAR e Ecovias Capixaba'],['Liz e Sara',14,'Linha 13']]),
+  sh:[[230,180,-90,'#ffb27a'],[110,-50,190,'#a40135',1]],
+  txt:'Coordenação que mais pediu ao time de inovação de julho a dezembro: Thaís Amélia, com 58 pedidos. Laís Godinho veio colada, com 55. #InovaçãoWrapped'},
+ {id:'pico',c:'#2b669a',f:'#fff',a:'#f07e2d',k:'Seu pedido-tipo',
+  body:`<div class="n">9h</div><h2>de segunda-feira é a hora em que mais chega pedido</h2><div class="grid" style="margin-top:14px"><div><b>47</b><span>pedidos às segundas, o dia mais cheio</span></div><div><b>35%</b><span>chegam com prazo de 1 dia</span></div><div><b>125</b><span>são sobre Survey123</span></div><div><b>44%</b><span>vêm de três pessoas</span></div></div>`,
+  sh:[[250,-90,-80,'#4f93d6'],[120,260,250,'#f07e2d',1]],
+  txt:'O pedido-tipo do semestre: segunda-feira, 9h, sobre Survey123 e com prazo de 1 dia. #InovaçãoWrapped'},
+ {id:'top-pedidos',c:'#3b805a',f:'#fff',a:'#ffd2a8',k:'Os mais pedidos desde julho',
+  body:`<div class="n sm">Top 5</div><p style="margin-bottom:12px">O que mais tocou no formulário de demandas.</p>`+rank([['Corrigir ou apagar registro',42],['Mudar pergunta, campo ou foto',37],['Documento, planilha ou pasta',29],['Algo parou de atualizar',24],['Instrumental novo',22]]),
+  sh:[[260,160,-100,'#4caf78'],[100,280,90,'#f07e2d',1]],
+  txt:'Top 5 pedidos de julho a dezembro: corrigir registro (42), mudar o formulário (37), documento ou planilha (29), algo parou (24), instrumental novo (22). #InovaçãoWrapped'},
+ {id:'resumo',c:'#ffffff',f:'#2e353c',a:'#a40135',k:'Inovação Wrapped · jul–dez 2026',
+  body:`<h2 style="font-size:32px;margin-top:6px">Foi esse o nosso semestre.</h2><p>Valeu, campo, coordenações e time. Em 2027 tem mais.</p><div class="grid"><div><b>60</b><span>formulários no ar</span></div><div><b>13</b><span>clientes com automação 24 h</span></div><div><b>${fmt(D.reg)}</b><span>registros de campo</span></div><div><b>${fmt(D.img)}</b><span>fotos baixadas</span></div><div><b>${fmt(D.pdf)}</b><span>PDFs gerados</span></div><div><b>195</b><span>pedidos pelo formulário</span></div><div><b>~560</b><span>alertas de dado resolvidos pelas equipes</span></div><div><b>Trivia</b><span>projeto mais avançado</span></div></div>`,
+  sh:[[220,190,-100,'#f07e2d'],[110,-40,-30,'#a40135',1]],
+  txt:`Inovação Wrapped, julho a dezembro de 2026: 60 formulários, 13 clientes com automação 24h, ${fmt(D.reg)} registros, ${fmt(D.img)} fotos, ${fmt(D.pdf)} PDFs e 195 pedidos. #InovaçãoWrapped`}
+];
+const N=C.length,DUR=7000;
+const shp=s=>`<i class="sh" style="width:${s[0]}px;height:${s[0]}px;left:${s[1]}px;top:${s[2]}px;${s[4]?`border:${Math.max(10,s[0]/9)}px solid ${s[3]};opacity:.55`:`background:${s[3]};opacity:.5`}"></i>`;
+const card=(c,i)=>`<div class="card" data-i="${i}" style="--c:${c.c};--f:${c.f};--a:${c.a};--t:${c.f=='#fff'?'rgba(255,255,255,.22)':'rgba(42,20,8,.16)'};--t2:${c.f=='#fff'?'rgba(255,255,255,.4)':'rgba(42,20,8,.3)'}">${c.sh.map(shp).join('')}
+  <div class="k">${c.k}</div>${c.body}
+  <div class="ft"><span>Jul–dez 2026 · ${i+1}/${N}</span><span class="br"><img class="lg" alt="" src="${LOGO}" style="${c.c=='#ffffff'?'background:#a40135;border-radius:6px;padding:3px':''}">Ângulo Social</span></div></div>`;
+const $=id=>document.getElementById(id);
+$('cards').innerHTML=C.map(card).join('');
+$('bars').innerHTML=C.map(()=>'<i><b></b></i>').join('');
+$('av').src=LOGO;
+const cards=[...$('cards').children],bars=[...$('bars').children],view=$('view'),hint=$('hint');
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+view.style.setProperty('--dur',DUR+'ms');
+let cur=0,paused=still;
+const show=i=>{
+  cur=(i+N)%N;
+  cards.forEach((c,j)=>c.classList.toggle('on',j==cur));
+  bars.forEach((b,j)=>{b.className=j<cur?'done':j==cur?(still?'done':'cur'):'';});
+  const b=bars[cur].firstElementChild;b.style.animation='none';void b.offsetWidth;b.style.animation='';
+  $('ct').textContent=`${cur+1}/${N}`;
+  view.setAttribute('aria-label',`Story ${cur+1} de ${N}`);
+  if(location.hash.slice(1)!=C[cur].id)history.replaceState(null,'','#'+C[cur].id);
+};
+const setPause=p=>{paused=p;view.classList.toggle('paused',p);$('pp').textContent=p?'▶':'❚❚';$('pp').setAttribute('aria-label',p?'Continuar':'Pausar')};
+bars.forEach((b,j)=>b.firstElementChild.addEventListener('animationend',()=>{if(j==cur&&cur<N-1)show(cur+1);else if(j==cur)setPause(true)}));
+/* toque: esquerda volta, direita avança, segurar pausa */
+let t0=0,held=false,hold;
+view.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;t0=Date.now();held=false;hold=setTimeout(()=>{held=true;view.classList.add('paused')},220)});
+view.addEventListener('pointerup',e=>{if(e.target.closest('button'))return;clearTimeout(hold);
+  if(held){if(!paused)view.classList.remove('paused');return}
+  if(hint.classList.contains('on')){hint.classList.remove('on');setPause(false);return}
+  const r=view.getBoundingClientRect(),x=(e.clientX-r.left)/r.width;
+  if(x<.3)show(cur-1);else show(cur+1);
+  if(paused&&!still)setPause(false)});
+view.addEventListener('pointercancel',()=>{clearTimeout(hold);if(!paused)view.classList.remove('paused')});
+$('pp').onclick=e=>{e.stopPropagation();setPause(!paused);if(paused&&!still)hint.classList.add('on')};
+addEventListener('keydown',e=>{
+  if(e.key=='ArrowRight'){e.preventDefault();show(cur+1)}
+  else if(e.key=='ArrowLeft'){e.preventDefault();show(cur-1)}
+  else if(e.key==' '&&e.target==document.body){e.preventDefault();setPause(!paused)}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)setPause(true)});
+/* escala do palco para caber na tela */
+const fit=()=>{
+  const mob=innerWidth<=700,sbH=mob?0:40,H=sbH+640+66,st=$('stage'),sc=$('screen');
+  const s=mob?Math.min(innerWidth/360,innerHeight/H):Math.min(1.15,(innerHeight-110)/H,(innerWidth-40)/360);
+  st.style.transform=`scale(${s})`;sc.style.width=360*s+'px';sc.style.height=H*s+'px';
+  if(mob){sc.style.marginInline='auto'}};
+const ro=new ResizeObserver(fit);ro.observe(document.body);fit();
+/* baixar e copiar */
+const toast=$('toast');
+const say=t=>{toast.textContent=t;toast.classList.add('on');clearTimeout(say.h);say.h=setTimeout(()=>toast.classList.remove('on'),2600)};
+let dl=null;try{window.claude?.use?.('downloads').then(d=>dl=d,()=>{})}catch(e){}
+const save=async(blob,name)=>{
+  if(dl){try{await dl.save({filename:name,data:blob});return say('Imagem salva')}catch(e){return say('Download cancelado')}}
+  if(window.claude)return say('Aqui não dá para baixar: tire um print do story');
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();say('Imagem salva')};
+$('txt').onclick=async()=>{const t=C[cur].txt;try{await navigator.clipboard.writeText(t);say('Legenda copiada')}catch(e){say(t)}};
+$('png').onclick=async()=>{
+  if(!window.html2canvas)return say('Ainda carregando, tente de novo em um segundo');
+  const b=$('png'),i=cur,was=paused;setPause(true);b.disabled=true;b.textContent='Gerando…';
+  const off=$('off');off.innerHTML=card(C[i],i);
+  try{const cv=await html2canvas(off.firstElementChild,{scale:3,backgroundColor:null,logging:false});
+    const blob=await new Promise(r=>cv.toBlob(r,'image/png'));await save(blob,`inovacao-wrapped-2026-${String(i+1).padStart(2,'0')}-${C[i].id}.png`)}
+  catch(e){say('Não consegui gerar a imagem: tire um print do story')}
+  off.innerHTML='';b.disabled=false;b.textContent='Baixar imagem';setPause(was)};
+const h=C.findIndex(c=>c.id==location.hash.slice(1));
+show(h>0?h:0);setPause(paused);
+addEventListener("hashchange",()=>{const j=C.findIndex(c=>c.id==location.hash.slice(1));if(j>=0&&j!=cur)show(j)});
+}
+</script>
+</body>
+</html>
