@@ -207,6 +207,8 @@ const $=id=>document.getElementById(id);
 $('cards').innerHTML=C.map(card).join('');
 $('bars').innerHTML=C.map(()=>'<i><b></b></i>').join('');
 $('av').src=LOGO;
+const fitN=root=>root.querySelectorAll('.n').forEach(n=>{let fs=parseFloat(getComputedStyle(n).fontSize);while(n.scrollWidth>n.clientWidth+1&&fs>36){fs-=2;n.style.fontSize=fs+'px'}});
+fitN($('cards'));document.fonts?.ready.then(()=>fitN($('cards')));
 const cards=[...$('cards').children],bars=[...$('bars').children],view=$('view'),hint=$('hint');
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 view.style.setProperty('--dur',DUR+'ms');
@@ -257,7 +259,7 @@ $('txt').onclick=async()=>{const t=C[cur].txt;try{await navigator.clipboard.writ
 $('png').onclick=async()=>{
   if(!window.html2canvas)return say('Ainda carregando, tente de novo em um segundo');
   const b=$('png'),i=cur,was=paused;setPause(true);b.disabled=true;b.textContent='Gerando…';
-  const off=$('off');off.innerHTML=card(C[i],i);
+  const off=$('off');off.innerHTML=card(C[i],i);fitN(off);
   try{const cv=await html2canvas(off.firstElementChild,{scale:3,backgroundColor:null,logging:false});
     const blob=await new Promise(r=>cv.toBlob(r,'image/png'));await save(blob,`inovacao-wrapped-2026-${String(i+1).padStart(2,'0')}-${C[i].id}.png`)}
   catch(e){say('Não consegui gerar a imagem: tire um print do story')}
